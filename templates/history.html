@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}구매 내역 조회{% endblock %}
+{% block content %}
+<h1>조별 구매 내역 조회</h1>
+<p class="subtitle">조를 선택하면 지금까지 제출된 구매요청서 목록을 볼 수 있어요.</p>
+
+<div class="card">
+  <div class="field">
+    <label>조 선택</label>
+    <select id="group-select">
+      <option value="">-- 조를 선택하세요 --</option>
+      {% for g in groups %}
+      <option value="{{ g.id }}">{{ g.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div id="history-list" class="history-list"></div>
+  <div id="empty-msg" class="empty-msg" style="display:none;">제출된 요청서가 없습니다.</div>
+</div>
+
+<div class="card" id="detail-card" style="display:none;">
+  <h2>상세 내역</h2>
+  <table class="data-table" id="detail-table">
+    <thead>
+      <tr>
+        <th>품번</th><th>품목</th><th>규격</th><th class="num">수량</th>
+        <th class="num">단가</th><th class="num">금액</th><th>참고사이트</th><th>비고</th>
+      </tr>
+    </thead>
+    <tbody id="detail-body"></tbody>
+  </table>
+  <div class="total-bar">
+    <span>총 합계</span>
+    <span class="total-value" id="detail-total">0원</span>
+  </div>
+  <a class="btn" id="redownload-btn" href="#">다시 다운로드</a>
+</div>
+
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}

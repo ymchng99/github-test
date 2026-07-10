@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}구매요청서 자동화 - 메인{% endblock %}
+{% block content %}
+<h1>실험 물품 구매요청서</h1>
+<p class="subtitle">품목을 카드로 입력하면 엑셀 양식에 자동으로 채워 다운로드해드려요.</p>
+
+<div class="hero-actions">
+  <a class="big-button" href="{{ url_for('new_request_page') }}">
+    <div class="big-icon">📝</div>
+    <div class="big-title">새 구매요청서 작성</div>
+    <div class="big-desc">양식 선택 → 조 선택 → 품목 입력 → 다운로드</div>
+  </a>
+  <a class="big-button" href="{{ url_for('history_page') }}">
+    <div class="big-icon">📂</div>
+    <div class="big-title">조별 구매 내역 조회</div>
+    <div class="big-desc">이전에 제출한 요청서를 확인하고 다시 다운로드</div>
+  </a>
+</div>
+{% endblock %}

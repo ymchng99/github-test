@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}양식 관리{% endblock %}
+{% block content %}
+<h1>양식 관리</h1>
+<p class="subtitle">구매요청서 작성에 사용할 엑셀 양식을 추가하거나 삭제할 수 있어요.</p>
+
+<div class="error-msg" id="error-box"></div>
+
+<div class="card">
+  <h2>등록된 양식</h2>
+  <div class="template-list" id="template-list">
+    {% for t in templates %}
+    <div class="template-row" data-id="{{ t.id }}">
+      <div>
+        {{ t.name }}
+        {% if t.is_default %}<span class="badge">기본</span>{% endif %}
+      </div>
+      <button type="button" class="btn danger delete-btn" data-id="{{ t.id }}" {% if t.is_default %}disabled{% endif %}>삭제</button>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="card">
+  <h2>새 양식 추가</h2>
+  <div class="upload-row">
+    <div class="field">
+      <label>양식 이름</label>
+      <input type="text" id="template-name" placeholder="예: 소모품 구매요청서">
+    </div>
+    <div class="field">
+      <label>엑셀 파일 (.xlsx)</label>
+      <input type="file" id="template-file" accept=".xlsx">
+    </div>
+    <button type="button" class="btn" id="upload-btn">추가</button>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/manage_templates.js') }}"></script>
+{% endblock %}

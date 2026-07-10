@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}새 구매요청서 작성{% endblock %}
+{% block content %}
+<h1>새 구매요청서 작성</h1>
+<p class="subtitle">4단계로 간단하게 작성하고 바로 엑셀로 다운로드하세요.</p>
+
+<div class="steps">
+  <div class="step-dot active" data-dot="1">1. 양식 선택</div>
+  <div class="step-dot" data-dot="2">2. 조 선택</div>
+  <div class="step-dot" data-dot="3">3. 품목 입력</div>
+  <div class="step-dot" data-dot="4">4. 미리보기</div>
+</div>
+
+<div class="error-msg" id="error-box"></div>
+
+<div class="card">
+
+  <div class="step-panel active" data-step="1">
+    <h2>사용할 양식을 선택하세요</h2>
+    <div class="field">
+      <select id="template-select">
+        {% for t in templates %}
+        <option value="{{ t.id }}" {% if t.is_default %}selected{% endif %}>
+          {{ t.name }}{% if t.is_default %} (기본){% endif %}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+    <p class="subtitle">다른 양식이 필요하면 <a href="{{ url_for('manage_templates_page') }}">양식 관리</a>에서 추가할 수 있어요.</p>
+  </div>
+
+  <div class="step-panel" data-step="2">
+    <h2>조를 선택하세요</h2>
+    <div class="field">
+      <label>등록된 조</label>
+      <div class="group-picker">
+        <select id="group-select">
+          {% for g in groups %}
+          <option value="{{ g.name }}">{{ g.name }}</option>
+          {% endfor %}
+          <option value="__new__">+ 새 조 직접 입력</option>
+        </select>
+      </div>
+    </div>
+    <div class="field" id="new-group-field" style="display:none;">
+      <label>새 조 이름</label>
+      <input type="text" id="new-group-name" placeholder="예: 신소재공학조">
+    </div>
+  </div>
+
+  <div class="step-panel" data-step="3">
+    <h2>품목을 입력하세요</h2>
+    <div id="item-cards"></div>
+    <button type="button" class="btn secondary" id="add-item-btn">+ 품목 추가</button>
+    <div class="total-bar">
+      <span>합계 금액</span>
+      <span class="total-value" id="running-total">0원</span>
+    </div>
+  </div>
+
+  <div class="step-panel" data-step="4">
+    <h2>미리보기</h2>
+    <table class="data-table" id="preview-table">
+      <thead>
+        <tr>
+          <th>품번</th><th>품목</th><th>규격</th><th class="num">수량</th>
+          <th class="num">단가</th><th class="num">금액</th><th>참고사이트</th><th>비고</th>
+        </tr>
+      </thead>
+      <tbody id="preview-body"></tbody>
+    </table>
+    <div class="total-bar">
+      <span>총 합계</span>
+      <span class="total-value" id="preview-total">0원</span>
+    </div>
+  </div>
+
+  <div class="wizard-nav">
+    <button type="button" class="btn secondary" id="prev-btn">이전</button>
+    <button type="button" class="btn" id="next-btn">다음</button>
+    <button type="button" class="btn" id="download-btn" style="display:none;">엑셀 다운로드</button>
+  </div>
+
+</div>
+
+<script id="init-data" type="application/json">{{ {"groups": groups | map(attribute="name") | list} | tojson }}</script>
+<script src="{{ url_for('static', filename='js/new_request.js') }}"></script>
+{% endblock %}
